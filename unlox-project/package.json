@@ -1,0 +1,13 @@
+{
+  "name": "unlox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && node scripts/setup.mjs && npm --prefix unlox-backend install && npm --prefix unlox-frontend install",
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix unlox-backend run dev\" \"npm --prefix unlox-frontend run dev\"",
+    "build": "npm --prefix unlox-frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
